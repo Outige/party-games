@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>Secret Santa</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="masthead">
+        <a href="../index.html" class="back-link" id="home-link">← Party Starter</a>
+        <span class="brand">Secret Santa <span aria-hidden="true">✦</span></span>
+      </header>
+
+      <section id="organiser" hidden>
+        <header class="hero">
+          <div>
+            <p class="eyebrow">The gift exchange</p>
+            <h1>A little festive<br /> <em>secret.</em></h1>
+            <p>Draw names, send each person their own link, and let the gift-giving begin.</p>
+          </div>
+          <div class="gift" aria-hidden="true"><span class="bow"></span><span class="box"></span><span class="lid"></span><span class="sparkle">✦</span></div>
+        </header>
+
+        <form id="draw-form" class="panel">
+          <h2>Set up your draw</h2>
+          <label for="draw-title">Draw name <span class="optional">Optional</span></label>
+          <input id="draw-title" type="text" maxlength="120" placeholder="e.g. Christmas with friends" autocomplete="off" />
+
+          <div class="section-heading">
+            <h3>Participants</h3>
+            <span id="participant-count" class="count"></span>
+          </div>
+          <p class="hint" id="name-hint">Enter at least two names. You can paste a list with one name per line into any name field. Repeated names will receive distinct labels.</p>
+          <div id="participants" class="participants"></div>
+          <button type="button" id="add-participant" class="secondary add-button">+ Add participant</button>
+
+          <details id="exclusion-settings">
+            <summary>Exclusions <span class="optional">Optional</span></summary>
+            <p class="hint">Prevent a particular person from drawing someone else. To exclude both directions, add two rules.</p>
+            <div id="exclusions" class="exclusions"></div>
+            <button type="button" id="add-exclusion" class="secondary">+ Add exclusion</button>
+          </details>
+
+          <details id="seed-settings">
+            <summary>Reproducible draw <span class="optional">Optional</span></summary>
+            <p class="hint">Generate a private seed to recreate this draw with the same names, order and exclusions. Keep the seed and configuration to yourself.</p>
+            <label for="seed">Private seed</label>
+            <input id="seed" type="text" maxlength="64" placeholder="64 hexadecimal characters" autocomplete="off" autocapitalize="off" spellcheck="false" />
+            <div class="actions">
+              <button type="button" id="generate-seed" class="secondary">Generate seed</button>
+              <label for="import-config" class="file-button secondary">Import configuration</label>
+              <input type="file" id="import-config" accept=".json,application/json" class="visually-hidden" />
+            </div>
+          </details>
+
+          <p id="form-error" class="error" role="alert" hidden></p>
+          <button id="generate-draw" class="primary" type="submit">Generate Secret Santa <span aria-hidden="true">→</span></button>
+        </form>
+
+        <section id="results" class="panel results" hidden aria-labelledby="results-heading">
+          <p class="eyebrow">Ready to share</p>
+          <h2 id="results-heading" tabindex="-1">The draw is done!</h2>
+          <p id="results-description"></p>
+          <p class="hint">Copy each link and send it privately to the named person. Anyone with a link can reveal its assignment.</p>
+          <ul id="link-list" class="link-list"></ul>
+          <p id="copy-status" class="hint" role="status"></p>
+          <div id="manual-copy" hidden>
+            <label for="manual-link">Copy this link manually</label>
+            <input id="manual-link" type="text" readonly />
+            <button type="button" id="close-manual" class="secondary">Close</button>
+          </div>
+          <div class="actions">
+            <button type="button" id="edit-draw" class="secondary">Edit draw</button>
+            <button type="button" id="export-config" class="secondary" hidden>Export private configuration</button>
+          </div>
+          <p class="hint">Creating another draw leaves previously shared links usable.</p>
+        </section>
+
+        <details class="privacy">
+          <summary>How privacy works</summary>
+          <p>Assignments are generated on your device. Each link contains one encoded assignment, which anyone with the link can decode or change. The organiser can open every link. This site uses no accounts, analytics or saved participant data. Links can be reopened and cannot be revoked.</p>
+        </details>
+      </section>
+
+      <section id="participant" class="reveal panel" hidden>
+        <div class="gift reveal-gift" aria-hidden="true"><span class="bow"></span><span class="box"></span><span class="lid"></span><span class="sparkle">✦</span></div>
+        <p id="reveal-title" class="eyebrow"></p>
+        <h1 id="greeting"></h1>
+        <div id="unopened">
+          <p>Your Secret Santa assignment is waiting inside.</p>
+          <button type="button" id="reveal-button" class="primary">Reveal my Secret Santa <span aria-hidden="true">✦</span></button>
+        </div>
+        <div id="opened" hidden>
+          <p class="eyebrow">You're buying a gift for</p>
+          <h2 id="recipient" tabindex="-1"></h2>
+          <p>Happy gifting! Keep your assignment a secret.</p>
+          <button type="button" id="hide-button" class="secondary">Hide assignment</button>
+        </div>
+      </section>
+
+      <section id="invalid" class="panel reveal" hidden>
+        <p class="eyebrow">Secret Santa</p>
+        <h1>This link couldn't be opened.</h1>
+        <p>The link may be incomplete or use an unsupported format. Ask your organiser to resend your link.</p>
+        <a class="secondary" href="./index.html">Create a draw</a>
+      </section>
+      <noscript><p class="panel">Enable JavaScript to create or reveal a Secret Santa draw.</p></noscript>
+    </main>
+  </body>
+</html>
