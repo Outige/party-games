@@ -1,0 +1,65 @@
+:root {
+  color-scheme: dark;
+  --ink: #19142d;
+  --cream: #fff8e9;
+  --yellow: #ffe761;
+  --purple: #b5a6ff;
+  --muted: #d4cfdf;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--ink);
+  color: var(--cream);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 8% 8%, rgba(255, 231, 97, .16) 0 7rem, transparent 7.1rem),
+    radial-gradient(circle at 100% 70%, rgba(181, 166, 255, .18) 0 10rem, transparent 10.1rem),
+    var(--ink);
+}
+
+.game-shell { width: min(100% - 1.5rem, 36rem); margin-inline: auto; padding: 1rem 0 max(2rem, env(safe-area-inset-bottom)); }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 2.4rem; }
+.back-link, .restart-button { font-size: .85rem; font-weight: 700; color: var(--cream); }
+.back-link { text-decoration: none; padding: .65rem 0; }
+button, select { font: inherit; }
+button { cursor: pointer; }
+.restart-button { border: 1px solid rgba(255, 248, 233, .4); border-radius: 999px; padding: .65rem .9rem; background: transparent; min-height: 2.75rem; }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px; }
+.intro-panel { margin-bottom: 1.6rem; }
+h1 { margin: 0 0 .8rem; font-size: clamp(2.8rem, 10vw, 4.8rem); line-height: .95; letter-spacing: -.075em; font-weight: 800; }
+h1 span { color: var(--yellow); }
+.intro-panel p { margin: 0; max-width: 30rem; font-size: .95rem; line-height: 1.5; color: var(--muted); }
+.difficulty-control { display: grid; gap: .45rem; margin-bottom: 1rem; }
+.difficulty-control label, .card-topline, .example h3 { font-size: .74rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+.difficulty-control select { min-height: 3.15rem; width: 100%; border: 1px solid #a89bc8; border-radius: .85rem; padding: .75rem 1rem; background: #302747; color: var(--cream); font-weight: 700; }
+.word-card { color: var(--ink); background: var(--cream); min-height: 19rem; border: 2px solid var(--ink); border-radius: 1.4rem; box-shadow: 6px 6px 0 var(--yellow); padding: 1.25rem; display: flex; flex-direction: column; gap: 1.1rem; }
+.card-topline { display: flex; justify-content: space-between; gap: .5rem; align-items: baseline; }
+.remaining { color: #5c536c; text-align: right; }
+.word-content { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: .8rem; }
+.word { font-size: clamp(2rem, 7.8vw, 3.6rem); font-weight: 800; line-height: 1.08; letter-spacing: -.055em; margin: 0 0 .5rem; overflow-wrap: anywhere; }
+.word.long-word { font-size: clamp(1.45rem, 5.7vw, 2.7rem); }
+.pronunciation { font-size: clamp(1rem, 4vw, 1.3rem); color: #5c536c; margin: 0; overflow-wrap: anywhere; line-height: 1.4; }
+.pronunciation:empty { display: none; }
+.example { border-top: 1px solid #d9d0c4; padding-top: 1rem; }
+.example h3 { color: #5c536c; margin: 0 0 .45rem; }
+.example p { margin: 0; font-size: 1.05rem; line-height: 1.55; }
+.example strong { color: #b22232; font-weight: 800; }
+.game-actions { display: grid; grid-template-columns: 1.2fr 1fr; gap: .75rem; margin-top: 1.4rem; }
+.action-button { display: flex; justify-content: space-between; align-items: center; gap: .5rem; min-height: 3.65rem; border: 2px solid var(--ink); border-radius: .9rem; padding: .8rem 1rem; color: var(--ink); font-weight: 800; text-align: left; }
+.next-button { background: var(--yellow); box-shadow: 4px 4px 0 #b79a26; }
+.level-button { background: var(--purple); box-shadow: 4px 4px 0 #7562d0; }
+.action-button:disabled { opacity: .5; cursor: not-allowed; box-shadow: none; }
+.action-button:not(:disabled):active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 rgba(255, 255, 255, .35); }
+.status { min-height: 1.3rem; color: var(--muted); margin: 1rem 0 0; font-size: .85rem; line-height: 1.5; text-align: center; }
+@media (min-width: 42rem) {
+  .game-shell { padding-top: 2rem; }
+  .word-card { padding: 1.6rem; min-height: 21rem; }
+}
+@media (max-width: 340px) {
+  .word-card { padding: 1rem; }
+  .action-button { padding-inline: .65rem; }
+}

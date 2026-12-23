@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#19142d" />
+    <meta name="description" content="A moderator-led spelling bee with five levels of difficulty." />
+    <title>Spelling Bee — Party Starter</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="words.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <a class="back-link" href="../index.html">← All games</a>
+        <button class="restart-button" id="restart-game" type="button">Restart Game</button>
+      </header>
+
+      <header class="intro-panel">
+        <h1>Spelling <span>Bee</span></h1>
+        <p>Moderator, read the word aloud and keep the screen facing you.</p>
+      </header>
+
+      <div class="difficulty-control">
+        <label for="difficulty">Difficulty</label>
+        <select id="difficulty">
+          <option value="1">Level 1 — Easy</option>
+          <option value="2">Level 2 — Moderate</option>
+          <option value="3">Level 3 — Challenging</option>
+          <option value="4">Level 4 — Hard</option>
+          <option value="5">Level 5 — Expert</option>
+        </select>
+      </div>
+
+      <section class="word-card" aria-live="polite" aria-atomic="true">
+        <div class="card-topline">
+          <span>Spell this word</span>
+          <span id="remaining" class="remaining">—</span>
+        </div>
+        <div class="word-content">
+          <h2 id="word" class="word">Loading…</h2>
+          <p id="pronunciation" class="pronunciation"></p>
+        </div>
+        <div class="example" id="example" hidden>
+          <h3>Example sentence</h3>
+          <p id="sentence"></p>
+        </div>
+      </section>
+
+      <div class="game-actions">
+        <button id="next-word" class="action-button next-button" type="button" disabled>Next Word <span aria-hidden="true">→</span></button>
+        <button id="level-up" class="action-button level-button" type="button" disabled>Level Up <span aria-hidden="true">↑</span></button>
+      </div>
+      <p class="status" id="status" role="status"></p>
+      <noscript><p class="status">Enable JavaScript to play Spelling Bee.</p></noscript>
+    </main>
+  </body>
+</html>
