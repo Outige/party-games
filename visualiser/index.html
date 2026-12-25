@@ -1,0 +1,23 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visualiser</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <canvas aria-label="Animated visualisation"></canvas>
+  <div class="controls" id="controls">
+    <label>Mode <select id="mode"></select></label>
+    <label>Speed <input id="speed" type="range" min="0.25" max="2" step="0.05" value="1"></label>
+    <label>Hue <input id="colour" type="color" value="#68baff"></label>
+    <label title="Switch modes every 30 seconds"><input id="cycle" type="checkbox"> Auto-cycle</label>
+    <button id="fullscreen" type="button" aria-keyshortcuts="F">Fullscreen</button>
+  </div>
+  <button id="controls-toggle" type="button" aria-controls="controls" aria-expanded="true">Hide controls</button>
+  <div id="status" role="status"></div>
+</body>
+</html>
