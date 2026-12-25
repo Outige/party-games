@@ -11,12 +11,27 @@ import waves from './modes/waves.js';
 import maze from './modes/maze.js';
 import pong from './modes/pong.js';
 import fire from './modes/fire.js';
+import mandelbrot from './modes/mandelbrot.js';
+import pixelSpace from './modes/pixel-space.js';
+import pixelSnow from './modes/pixel-snow.js';
+import particleLife from './modes/particle-life.js';
+import slime from './modes/slime.js';
+import attractors from './modes/attractors.js';
+import retroTunnel from './modes/retro-tunnel.js';
+import pixelCampfire from './modes/pixel-campfire.js';
+import metaballs from './modes/metaballs.js';
+import pixelLandscape from './modes/pixel-landscape.js';
 
 const modes = [
   ['Bouncing Logo', bouncingLogo], ['Pipes', pipes], ['Double Pendulum', doublePendulum],
   ["Conway's Game of Life", life], ['Falling Sand', sand], ['Boids', boids],
   ['Flow Fields', flow], ['Pendulum Waves', waves], ['Maze', maze],
   ['Self-Playing Pong', pong], ['Pixel Fire', fire],
+  ['Mandelbrot Zoom', mandelbrot], ['Pixel Space Voyage', pixelSpace],
+  ['Pixel Snowfall', pixelSnow], ['Particle Life', particleLife],
+  ['Slime Mould', slime], ['Strange Attractors', attractors],
+  ['Infinite Retro Tunnel', retroTunnel], ['Pixel Campfire', pixelCampfire],
+  ['Metaballs', metaballs], ['Infinite Pixel Landscape', pixelLandscape],
 ];
 const canvas = document.querySelector('canvas');
 const mode = document.querySelector('#mode');
