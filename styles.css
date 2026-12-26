@@ -356,3 +356,7 @@ footer {
     transition-duration: 0.01ms !important;
   }
 }
+
+.unfinished-games { margin-top: 1.5rem; }
+.unfinished-games summary { width: fit-content; cursor: pointer; font-weight: 700; }
+.unfinished-games .games { margin-top: 1rem; }

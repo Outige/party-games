@@ -1,88 +1,340 @@
 {
   "cards": [
-    "Nelson Mandela",
-    "Taylor Swift",
-    "Shrek",
-    "Cristiano Ronaldo",
-    "Harry Potter",
-    "Elon Musk",
-    "Barbie",
-    "Spider-Man",
-    "Mr Bean",
-    "Beyonce",
-    "Batman",
-    "Gordon Ramsay",
-    "SpongeBob",
-    "Donald Trump",
-    "Rihanna",
-    "Darth Vader",
-    "Michael Jackson",
-    "Homer Simpson",
-    "Lionel Messi",
-    "Mickey Mouse",
-    "The Rock",
-    "Kanye West",
-    "Superman",
-    "Justin Bieber",
-    "Albert Einstein",
-    "Kim Kardashian",
-    "Winnie the Pooh",
-    "Oprah Winfrey",
-    "Jack Sparrow",
-    "Ed Sheeran",
-    "Trevor Noah",
-    "Charlize Theron",
-    "Siya Kolisi",
-    "Faf de Klerk",
-    "Caster Semenya",
-    "Desmond Tutu",
-    "Miriam Makeba",
-    "Johnny Clegg",
-    "Shaka Zulu",
-    "Adele",
-    "Lady Gaga",
-    "Ariana Grande",
-    "Zendaya",
-    "Bruno Mars",
-    "Elvis Presley",
-    "Freddie Mercury",
-    "Dolly Parton",
-    "Serena Williams",
-    "Roger Federer",
-    "Usain Bolt",
-    "LeBron James",
-    "Michael Jordan",
-    "David Beckham",
-    "Kylian Mbappé",
-    "Erling Haaland",
-    "Mo Salah",
-    "King Charles III",
-    "Queen Elizabeth II",
-    "Yoda",
-    "Princess Leia",
-    "Iron Man",
-    "Captain America",
-    "Thor",
-    "The Hulk",
-    "Black Panther",
-    "Wednesday Addams",
-    "Elsa",
-    "Olaf",
-    "Pikachu",
-    "Mario",
-    "Luigi",
-    "Sonic the Hedgehog",
-    "Scooby-Doo",
-    "Bugs Bunny",
-    "Peppa Pig",
-    "Moana",
-    "Aladdin",
-    "Cinderella",
-    "The Grinch",
-    "Sherlock Holmes",
-    "James Bond",
-    "Indiana Jones",
-    "Hermione Granger",
-    "Gandalf"
+    {
+      "name": "Nelson Mandela",
+      "category": "Real people"
+    },
+    {
+      "name": "Taylor Swift",
+      "category": "Real people"
+    },
+    {
+      "name": "Shrek",
+      "category": "Fictional characters"
+    },
+    {
+      "name": "Cristiano Ronaldo",
+      "category": "Real people"
+    },
+    {
+      "name": "Harry Potter",
+      "category": "Fictional characters"
+    },
+    {
+      "name": "Elon Musk",
+      "category": "Real people"
+    },
+    {
+      "name": "Barbie",
+      "category": "Fictional characters"
+    },
+    {
+      "name": "Spider-Man",
+      "category": "Fictional characters"
+    },
+    {
+      "name": "Mr Bean",
+      "category": "Fictional characters"
+    },
+    {
+      "name": "Beyonce",
+      "category": "Real people"
+    },
+    {
+      "name": "Batman",
+      "category": "Fictional characters"
+    },
+    {
+      "name": "Gordon Ramsay",
+      "category": "Real people"
+    },
+    {
+      "name": "SpongeBob",
+      "category": "Fictional characters"
+    },
+    {
+      "name": "Donald Trump",
+      "category": "Real people"
+    },
+    {
+      "name": "Rihanna",
+      "category": "Real people"
+    },
+    {
+      "name": "Darth Vader",
+      "category": "Fictional characters"
+    },
+    {
+      "name": "Michael Jackson",
+      "category": "Real people"
+    },
+    {
+      "name": "Homer Simpson",
+      "category": "Fictional characters"
+    },
+    {
+      "name": "Lionel Messi",
+      "category": "Real people"
+    },
+    {
+      "name": "Mickey Mouse",
+      "category": "Fictional characters"
+    },
+    {
+      "name": "The Rock",
+      "category": "Real people"
+    },
+    {
+      "name": "Kanye West",
+      "category": "Real people"
+    },
+    {
+      "name": "Superman",
+      "category": "Fictional characters"
+    },
+    {
+      "name": "Justin Bieber",
+      "category": "Real people"
+    },
+    {
+      "name": "Albert Einstein",
+      "category": "Real people"
+    },
+    {
+      "name": "Kim Kardashian",
+      "category": "Real people"
+    },
+    {
+      "name": "Winnie the Pooh",
+      "category": "Fictional characters"
+    },
+    {
+      "name": "Oprah Winfrey",
+      "category": "Real people"
+    },
+    {
+      "name": "Jack Sparrow",
+      "category": "Fictional characters"
+    },
+    {
+      "name": "Ed Sheeran",
+      "category": "Real people"
+    },
+    {
+      "name": "Trevor Noah",
+      "category": "Real people"
+    },
+    {
+      "name": "Charlize Theron",
+      "category": "Real people"
+    },
+    {
+      "name": "Siya Kolisi",
+      "category": "Real people"
+    },
+    {
+      "name": "Faf de Klerk",
+      "category": "Real people"
+    },
+    {
+      "name": "Caster Semenya",
+      "category": "Real people"
+    },
+    {
+      "name": "Desmond Tutu",
+      "category": "Real people"
+    },
+    {
+      "name": "Miriam Makeba",
+      "category": "Real people"
+    },
+    {
+      "name": "Johnny Clegg",
+      "category": "Real people"
+    },
+    {
+      "name": "Shaka Zulu",
+      "category": "Real people"
+    },
+    {
+      "name": "Adele",
+      "category": "Real people"
+    },
+    {
+      "name": "Lady Gaga",
+      "category": "Real people"
+    },
+    {
+      "name": "Ariana Grande",
+      "category": "Real people"
+    },
+    {
+      "name": "Zendaya",
+      "category": "Real people"
+    },
+    {
+      "name": "Bruno Mars",
+      "category": "Real people"
+    },
+    {
+      "name": "Elvis Presley",
+      "category": "Real people"
+    },
+    {
+      "name": "Freddie Mercury",
+      "category": "Real people"
+    },
+    {
+      "name": "Dolly Parton",
+      "category": "Real people"
+    },
+    {
+      "name": "Serena Williams",
+      "category": "Real people"
+    },
+    {
+      "name": "Roger Federer",
+      "category": "Real people"
+    },
+    {
+      "name": "Usain Bolt",
+      "category": "Real people"
+    },
+    {
+      "name": "LeBron James",
+      "category": "Real people"
+    },
+    {
+      "name": "Michael Jordan",
+      "category": "Real people"
+    },
+    {
+      "name": "David Beckham",
+      "category": "Real people"
+    },
+    {
+      "name": "Kylian Mbappé",
+      "category": "Real people"
+    },
+    {
+      "name": "Erling Haaland",
+      "category": "Real people"
+    },
+    {
+      "name": "Mo Salah",
+      "category": "Real people"
+    },
+    {
+      "name": "King Charles III",
+      "category": "Real people"
+    },
+    {
+      "name": "Queen Elizabeth II",
+      "category": "Real people"
+    },
+    {
+      "name": "Yoda",
+      "category": "Fictional characters"
+    },
+    {
+      "name": "Princess Leia",
+      "category": "Fictional characters"
+    },
+    {
+      "name": "Iron Man",
+      "category": "Fictional characters"
+    },
+    {
+      "name": "Captain America",
+      "category": "Fictional characters"
+    },
+    {
+      "name": "Thor",
+      "category": "Fictional characters"
+    },
+    {
+      "name": "The Hulk",
+      "category": "Fictional characters"
+    },
+    {
+      "name": "Black Panther",
+      "category": "Fictional characters"
+    },
+    {
+      "name": "Wednesday Addams",
+      "category": "Fictional characters"
+    },
+    {
+      "name": "Elsa",
+      "category": "Fictional characters"
+    },
+    {
+      "name": "Olaf",
+      "category": "Fictional characters"
+    },
+    {
+      "name": "Pikachu",
+      "category": "Fictional characters"
+    },
+    {
+      "name": "Mario",
+      "category": "Fictional characters"
+    },
+    {
+      "name": "Luigi",
+      "category": "Fictional characters"
+    },
+    {
+      "name": "Sonic the Hedgehog",
+      "category": "Fictional characters"
+    },
+    {
+      "name": "Scooby-Doo",
+      "category": "Fictional characters"
+    },
+    {
+      "name": "Bugs Bunny",
+      "category": "Fictional characters"
+    },
+    {
+      "name": "Peppa Pig",
+      "category": "Fictional characters"
+    },
+    {
+      "name": "Moana",
+      "category": "Fictional characters"
+    },
+    {
+      "name": "Aladdin",
+      "category": "Fictional characters"
+    },
+    {
+      "name": "Cinderella",
+      "category": "Fictional characters"
+    },
+    {
+      "name": "The Grinch",
+      "category": "Fictional characters"
+    },
+    {
+      "name": "Sherlock Holmes",
+      "category": "Fictional characters"
+    },
+    {
+      "name": "James Bond",
+      "category": "Fictional characters"
+    },
+    {
+      "name": "Indiana Jones",
+      "category": "Fictional characters"
+    },
+    {
+      "name": "Hermione Granger",
+      "category": "Fictional characters"
+    },
+    {
+      "name": "Gandalf",
+      "category": "Fictional characters"
+    }
   ]
 }

@@ -8,6 +8,7 @@
     <title>Spelling Bee — Party Starter</title>
     <link rel="stylesheet" href="styles.css" />
     <script src="words.js" defer></script>
+    <script src="../copy-prompt.js" defer></script>
     <script src="app.js" defer></script>
   </head>
   <body>
@@ -33,6 +34,25 @@
         </select>
       </div>
 
+      <details class="custom-words">
+        <summary>Custom word list</summary>
+        <form id="custom-form">
+          <label for="word-json">Spelling words JSON</label>
+          <textarea id="word-json" spellcheck="false" autocapitalize="off" rows="5"></textarea>
+          <div class="custom-actions">
+            <button type="submit">Use custom words</button>
+            <button type="button" id="default-words" disabled>Use built-in words</button>
+          </div>
+          <p id="custom-status" role="status"></p>
+        </form>
+        <details class="prompt">
+          <summary>Word generation prompt</summary>
+          <textarea id="word-prompt" aria-label="Word generation prompt" rows="5" readonly>Create a British English spelling bee word list with 10 words per difficulty level, from 1 (easy) through 5 (expert). Return only valid JSON with this exact shape: {"words":[{"level":1,"word":"apple","pronunciation":"AP&#183;uhl","sentence":"She packed an apple for lunch."}]}. Give each entry an integer level from 1 to 5, a unique word, a readable phonetic pronunciation with stressed syllables in capitals, and a natural example sentence containing the word. Use double quotes, no trailing commas, and no Markdown.</textarea>
+          <button type="button" data-copy-prompt="word-prompt">Copy prompt</button>
+          <span role="status"></span>
+        </details>
+      </details>
+
       <section class="word-card" aria-live="polite" aria-atomic="true">
         <div class="card-topline">
           <span>Spell this word</span>
@@ -50,6 +70,7 @@
 
       <div class="game-actions">
         <button id="next-word" class="action-button next-button" type="button" disabled>Next Word <span aria-hidden="true">→</span></button>
+        <button id="level-down" class="action-button level-button" type="button" disabled>Level Down <span aria-hidden="true">&darr;</span></button>
         <button id="level-up" class="action-button level-button" type="button" disabled>Level Up <span aria-hidden="true">↑</span></button>
       </div>
       <p class="status" id="status" role="status"></p>

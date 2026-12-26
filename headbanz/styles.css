@@ -134,3 +134,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, .home-link:fo
 }
 
 @media (prefers-reduced-motion: reduce) { .screen { animation: none; } .timer-track div { transition: none; } }
+
+.category-picker { display: grid; gap: .5rem; margin: 1rem 0; text-align: left; }
+.category-picker select { font: inherit; padding: .65rem; border-radius: .5rem; }
+#end-turn { margin-top: .75rem; }

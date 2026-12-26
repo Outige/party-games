@@ -63,3 +63,19 @@ h1 span { color: var(--yellow); }
   .word-card { padding: 1rem; }
   .action-button { padding-inline: .65rem; }
 }
+
+.custom-words { margin: 1rem 0; }
+.custom-words summary { cursor: pointer; font-weight: 700; }
+.custom-words form, .custom-words .prompt { margin-top: .75rem; }
+.custom-words textarea {
+  display: block;
+  width: 100%;
+  margin: .5rem 0;
+  padding: .65rem;
+  border: 1px solid currentColor;
+  border-radius: .5rem;
+  font: inherit;
+  resize: vertical;
+}
+.custom-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+.custom-words button { font: inherit; padding: .35rem .65rem; cursor: pointer; }
