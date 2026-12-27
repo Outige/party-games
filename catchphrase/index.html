@@ -15,7 +15,18 @@
     <header><a href="../index.html">← All games</a><h1>Catchphrase</h1></header>
     <section id="setup" aria-label="Set up Catchphrase">
       <p>Describe the phrase without saying it. Once it’s guessed, pass the phone. The next person taps Next phrase. Whoever has the phone when the bomb goes off loses the round.</p>
-      <form id="deck-form">
+      <form id="deck-form" novalidate>
+        <details class="panel fuse-settings">
+          <summary>Fuse settings</summary>
+          <div class="fuse-range">
+            <label for="fuse-min">Shortest fuse <span>(seconds)</span>
+              <input id="fuse-min" type="number" inputmode="numeric" min="1" step="1" value="30">
+            </label>
+            <label for="fuse-max">Longest fuse <span>(seconds)</span>
+              <input id="fuse-max" type="number" inputmode="numeric" min="1" step="1" value="90">
+            </label>
+          </div>
+        </details>
         <details class="panel">
           <summary>Use a custom JSON deck</summary>
           <label for="custom-json">Paste JSON to replace the built-in deck</label>
@@ -32,10 +43,11 @@
       </form>
     </section>
     <section id="play" aria-label="Play Catchphrase" hidden>
+      <p id="fuse-indicator" class="fuse-indicator" aria-hidden="true"><i></i> Fuse lit</p>
       <div id="card" class="play-card"><h2 id="phrase" class="phrase" aria-live="polite"></h2></div>
       <button id="next-phrase" type="button">Next phrase →</button>
       <div id="round-end" hidden>
-        <p>Whoever is holding the phone loses this round.</p>
+        <p>The bomb went off. If you’re holding the phone, you lost this round.</p>
         <div class="actions">
           <button id="new-round" type="button">New round</button>
           <button id="change-deck" class="secondary" type="button">Change deck</button>

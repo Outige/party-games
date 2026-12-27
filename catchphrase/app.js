@@ -6,6 +6,8 @@ let audio;
 let deadline = null;
 let timer;
 let nextTick;
+let fuseRange = [30, 90];
+let startedAt;
 
 function enableAudio() {
   try {
@@ -19,14 +21,14 @@ function enableAudio() {
   }
 }
 
-function tick() {
+function tick(pressure) {
   if (audio?.state !== "running") return;
   const now = audio.currentTime;
   const oscillator = audio.createOscillator();
   const gain = audio.createGain();
-  oscillator.frequency.setValueAtTime(980, now);
+  oscillator.frequency.setValueAtTime(980 + pressure * 300, now);
   oscillator.frequency.exponentialRampToValueAtTime(420, now + 0.035);
-  gain.gain.setValueAtTime(0.04, now);
+  gain.gain.setValueAtTime(0.04 + pressure * 0.038, now);
   gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
   oscillator.connect(gain).connect(audio.destination);
   oscillator.start(now);
@@ -66,11 +68,13 @@ function endRound() {
   deadline = null;
   window.clearInterval(timer);
   $("phrase").textContent = "Boom!";
+  $("fuse-indicator").hidden = true;
   $("card").classList.add("expired");
   $("next-phrase").hidden = true;
   $("round-end").hidden = false;
   $("new-round").focus();
   boom();
+  navigator.vibrate?.([140, 50, 200]);
 }
 
 function updateRound() {
@@ -81,17 +85,23 @@ function updateRound() {
     return;
   }
   if (now >= nextTick) {
-    tick();
-    nextTick = now + 710 + Math.random() * 110;
+    // Ramp up from elapsed time relative to the public range, independently of the hidden deadline.
+    const pressure = Math.min(1, (now - startedAt) / (fuseRange[1] * 1000));
+    tick(pressure);
+    $("fuse-indicator").style.setProperty("--pulse", (0.85 - 0.47 * pressure) + "s");
+    nextTick = now + 790 - 470 * pressure + Math.random() * 85;
   }
 }
 
 function startRound() {
   enableAudio();
   window.clearInterval(timer);
-  const now = performance.now();
-  deadline = now + 30000 + Math.random() * 45000;
-  nextTick = now + 550;
+  const [earliest, latest] = fuseRange;
+  startedAt = performance.now();
+  deadline = startedAt + (earliest + Math.random() * (latest - earliest)) * 1000;
+  nextTick = startedAt + Math.min(500, earliest * 500);
+  $("fuse-indicator").style.setProperty("--pulse", "0.85s");
+  $("fuse-indicator").hidden = false;
   $("setup").hidden = true;
   $("play").hidden = false;
   $("round-end").hidden = true;
@@ -106,7 +116,13 @@ $("deck-form").addEventListener("submit", event => {
   event.preventDefault();
   const raw = $("custom-json").value.trim();
   try {
+    const bounds = [Number($("fuse-min").value), Number($("fuse-max").value)];
+    if (bounds.some(value => !Number.isSafeInteger(value) || value < 1)) {
+      throw new Error("Enter a positive whole number of seconds for each fuse time.");
+    }
+    if (bounds[0] > bounds[1]) throw new Error("The shortest fuse must be at most the longest fuse.");
     draw.reset(raw ? parsePhraseDeck(raw) : CATCHPHRASE_PHRASES);
+    fuseRange = bounds;
     $("setup-error").hidden = true;
     startRound();
   } catch (error) {

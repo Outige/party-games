@@ -79,3 +79,8 @@ h1 span { color: var(--yellow); }
 }
 .custom-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
 .custom-words button { font: inherit; padding: .35rem .65rem; cursor: pointer; }
+
+.clue-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.clue-actions[hidden], .clue-button[hidden] { display: none; }
+.clue-button { padding: .55rem .75rem; border: 1px solid currentColor; border-radius: .55rem; background: transparent; color: inherit; font: inherit; font-weight: 650; cursor: pointer; }
+.clue-button[aria-expanded="true"] { background: #ffffff20; }

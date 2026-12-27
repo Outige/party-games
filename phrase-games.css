@@ -29,3 +29,15 @@ button:disabled { opacity: .55; cursor: default; }
 .expired { background: #692e38; }
 .error { color: #ffad9b; }
 #next-phrase { min-height: 3.5rem; }
+
+.fuse-range { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-top: .75rem; }
+.fuse-range label { display: grid; gap: .2rem; }
+.fuse-range span { font-size: .8rem; font-weight: 500; }
+.fuse-range input { width: 100%; padding: .55rem; border: 1px solid #ffffff45; border-radius: .5rem; background: #211f32; color: inherit; font: inherit; }
+.fuse-indicator { display: flex; align-items: center; gap: .6rem; color: var(--accent); font-weight: 800; }
+.fuse-indicator i { width: .62rem; height: .62rem; border-radius: 50%; background: currentColor; box-shadow: 0 0 .8rem currentColor; animation: fuse-pulse var(--pulse, .85s) ease-in-out infinite alternate; }
+@keyframes fuse-pulse { to { opacity: .35; transform: scale(.75); } }
+.expired { background: radial-gradient(ellipse, #9a3d41, #501e30); animation: blast .4s ease-out; }
+@keyframes blast { 25% { transform: translateX(-.4rem); } 55% { transform: translateX(.35rem); } 80% { transform: translateX(-.12rem); } }
+#round-end .actions { margin-top: .75rem; }
+@media (prefers-reduced-motion: reduce) { .fuse-indicator i, .expired { animation: none; } }

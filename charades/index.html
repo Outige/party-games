@@ -22,7 +22,7 @@
           <textarea id="custom-json" rows="5" spellcheck="false" autocapitalize="off" placeholder='{"phrases":["Walking on the moon","Making a pancake"]}'></textarea>
           <details>
             <summary>Phrase generation prompt</summary>
-            <textarea id="charades-prompt" rows="5" aria-label="Phrase generation prompt" readonly>Create 100 family-friendly Charades prompts that people can act out silently. Include varied actions, animals, objects and recognisable situations. Use short phrases and avoid duplicates. Return only one valid JSON object with exactly this structure: {"phrases":["Walking on the moon","Making a pancake"]}. The phrases array must contain only non-empty strings, each at most 120 characters. Use double quotes, no trailing commas, no Markdown and no extra text.</textarea>
+            <textarea id="charades-prompt" rows="5" aria-label="Phrase generation prompt" readonly>Create 100 family-friendly Charades prompts that people can act out silently. Keep most prompts easy, such as familiar actions, animals and objects. Include only a few harder prompts. Use short phrases and avoid duplicates. Return only one valid JSON object with exactly this structure: {"phrases":["Walking on the moon","Making a pancake"]}. The phrases array must contain only non-empty strings, each at most 120 characters. Use double quotes, no trailing commas, no Markdown and no extra text.</textarea>
             <button type="button" data-copy-prompt="charades-prompt">Copy prompt</button>
             <span role="status"></span>
           </details>

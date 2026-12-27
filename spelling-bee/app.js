@@ -16,6 +16,11 @@ const elements = {
   difficulty: document.querySelector("#difficulty"),
   word: document.querySelector("#word"),
   pronunciation: document.querySelector("#pronunciation"),
+  clueActions: document.querySelector("#clue-actions"),
+  revealDefinition: document.querySelector("#reveal-definition"),
+  revealSentence: document.querySelector("#reveal-sentence"),
+  definitionPanel: document.querySelector("#definition-panel"),
+  definition: document.querySelector("#definition"),
   example: document.querySelector("#example"),
   sentence: document.querySelector("#sentence"),
   remaining: document.querySelector("#remaining"),
@@ -39,16 +44,20 @@ function parseWords(raw) {
   }
   const seen = new Set();
   return data.words.map((entry, index) => {
-    const { level, word, pronunciation, sentence } = entry || {};
+    const { level, word, pronunciation, definition, sentence } = entry || {};
     if (!Number.isInteger(level) || level < 1 || level > MAX_LEVEL ||
         [word, pronunciation, sentence].some((value) => typeof value !== "string" || !value.trim())) {
       throw new Error(`Entry ${index + 1} needs a level from 1 to 5, a word, a pronunciation and a sentence.`);
+    }
+    // Older custom word lists may omit definitions.
+    if (definition !== undefined && (typeof definition !== "string" || !definition.trim())) {
+      throw new Error(`Entry ${index + 1} needs a non-empty definition when supplied.`);
     }
     const cleaned = word.trim();
     const key = cleaned.toLowerCase();
     if (seen.has(key)) throw new Error(`Duplicate word: "${cleaned}".`);
     seen.add(key);
-    return { level, word: cleaned, pronunciation: pronunciation.trim(), sentence: sentence.trim() };
+    return { level, word: cleaned, pronunciation: pronunciation.trim(), definition: definition?.trim(), sentence: sentence.trim() };
   });
 }
 
@@ -113,6 +122,19 @@ function renderSentence(entry) {
   elements.sentence.replaceChildren(fragment);
 }
 
+function showClue(button, panel, name, visible) {
+  panel.hidden = !visible;
+  button.setAttribute("aria-expanded", String(visible));
+  button.textContent = (visible ? "Hide " : "Show ") + name;
+}
+
+for (const [button, panel, name] of [
+  [elements.revealDefinition, elements.definitionPanel, "definition"],
+  [elements.revealSentence, elements.example, "example sentence"],
+]) {
+  button.addEventListener("click", () => showClue(button, panel, name, panel.hidden));
+}
+
 function render() {
   const entry = wordsByName.get(session.current);
   const remaining = remainingWords(session.level).length;
@@ -125,7 +147,11 @@ function render() {
   elements.word.textContent = entry ? entry.word : "Level complete!";
   elements.word.classList.toggle("long-word", Boolean(entry && entry.word.length > 12));
   elements.pronunciation.textContent = entry?.pronunciation || "";
-  elements.example.hidden = !entry;
+  elements.clueActions.hidden = !entry;
+  elements.revealDefinition.hidden = !entry?.definition;
+  elements.definition.textContent = entry?.definition || "";
+  showClue(elements.revealDefinition, elements.definitionPanel, "definition", false);
+  showClue(elements.revealSentence, elements.example, "example sentence", false);
   if (entry) renderSentence(entry);
   else elements.sentence.replaceChildren();
   elements.remaining.textContent = `${remaining} remaining`;

@@ -47,7 +47,7 @@
         </form>
         <details class="prompt">
           <summary>Word generation prompt</summary>
-          <textarea id="word-prompt" aria-label="Word generation prompt" rows="5" readonly>Create a British English spelling bee word list with 10 words per difficulty level, from 1 (easy) through 5 (expert). Return only valid JSON with this exact shape: {"words":[{"level":1,"word":"apple","pronunciation":"AP&#183;uhl","sentence":"She packed an apple for lunch."}]}. Give each entry an integer level from 1 to 5, a unique word, a readable phonetic pronunciation with stressed syllables in capitals, and a natural example sentence containing the word. Use double quotes, no trailing commas, and no Markdown.</textarea>
+          <textarea id="word-prompt" aria-label="Word generation prompt" rows="5" readonly>Create a British English spelling bee word list with 10 words per difficulty level, from 1 (easy) through 5 (expert). Return only valid JSON with this exact shape: {"words":[{"level":1,"word":"apple","pronunciation":"AP&#183;uhl","sentence":"She packed an apple for lunch."}]}. Give each entry an integer level from 1 to 5, a unique word, a readable phonetic pronunciation with stressed syllables in capitals, a short definition, and a natural example sentence that uses the word in that sense. Use double quotes, no trailing commas, and no Markdown.</textarea>
           <button type="button" data-copy-prompt="word-prompt">Copy prompt</button>
           <span role="status"></span>
         </details>
@@ -61,6 +61,14 @@
         <div class="word-content">
           <h2 id="word" class="word">Loading…</h2>
           <p id="pronunciation" class="pronunciation"></p>
+        </div>
+        <div class="clue-actions" id="clue-actions" hidden>
+          <button class="clue-button" id="reveal-definition" type="button" aria-controls="definition-panel" aria-expanded="false">Show definition</button>
+          <button class="clue-button" id="reveal-sentence" type="button" aria-controls="example" aria-expanded="false">Show example sentence</button>
+        </div>
+        <div class="example" id="definition-panel" hidden>
+          <h3>Definition</h3>
+          <p id="definition"></p>
         </div>
         <div class="example" id="example" hidden>
           <h3>Example sentence</h3>
