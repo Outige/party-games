@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Charades · Party Starter</title>
+  <link rel="stylesheet" href="../phrase-games.css">
+  <script src="phrases.js" defer></script>
+  <script src="../phrase-deck.js" defer></script>
+  <script src="../copy-prompt.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><a href="../index.html">← All games</a><h1>Charades</h1></header>
+    <section id="setup" aria-label="Set up Charades">
+      <p>Choose a deck, then pass the phone around to add secret phrases before you play.</p>
+      <form id="deck-form">
+        <details class="panel">
+          <summary>Use a custom JSON deck</summary>
+          <label for="custom-json">Paste JSON to replace the built-in deck</label>
+          <textarea id="custom-json" rows="5" spellcheck="false" autocapitalize="off" placeholder='{"phrases":["Walking on the moon","Making a pancake"]}'></textarea>
+          <details>
+            <summary>Phrase generation prompt</summary>
+            <textarea id="charades-prompt" rows="5" aria-label="Phrase generation prompt" readonly>Create 100 family-friendly Charades prompts that people can act out silently. Include varied actions, animals, objects and recognisable situations. Use short phrases and avoid duplicates. Return only one valid JSON object with exactly this structure: {"phrases":["Walking on the moon","Making a pancake"]}. The phrases array must contain only non-empty strings, each at most 120 characters. Use double quotes, no trailing commas, no Markdown and no extra text.</textarea>
+            <button type="button" data-copy-prompt="charades-prompt">Copy prompt</button>
+            <span role="status"></span>
+          </details>
+        </details>
+        <p id="setup-error" class="error" role="alert" hidden></p>
+        <button id="continue" type="submit">Continue</button>
+      </form>
+    </section>
+    <section id="contributions" aria-labelledby="contribute-title" hidden>
+      <h2 id="contribute-title" tabindex="-1">Add secret phrases</h2>
+      <p>Add one phrase per line. Submit as many times as you like, then pass the phone.</p>
+      <form id="contribution-form" autocomplete="off">
+        <div>
+          <label for="additional-phrases">Your phrases</label>
+          <textarea id="additional-phrases" rows="5" autocomplete="off" spellcheck="false" autocapitalize="off"></textarea>
+        </div>
+        <p id="contribution-status" role="status"></p>
+        <button type="submit" class="secondary">Submit and clear</button>
+      </form>
+      <button id="start" type="button">Start playing</button>
+    </section>
+    <section id="play" aria-label="Play Charades" hidden>
+      <div class="play-card"><h2 id="phrase" class="phrase" aria-live="polite"></h2></div>
+      <button id="next-phrase" type="button">Next phrase →</button>
+    </section>
+  </main>
+</body>
+</html>

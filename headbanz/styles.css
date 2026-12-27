@@ -138,3 +138,8 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, .home-link:fo
 .category-picker { display: grid; gap: .5rem; margin: 1rem 0; text-align: left; }
 .category-picker select { font: inherit; padding: .65rem; border-radius: .5rem; }
 #end-turn { margin-top: .75rem; }
+
+.timer-settings { display: grid; gap: .75rem; }
+#duration-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+#turn-duration { width: 5rem; padding: .45rem; border-radius: .45rem; font: inherit; }
+#round-clock { margin-bottom: .75rem; }

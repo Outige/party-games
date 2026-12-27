@@ -5,6 +5,27 @@ const screens = ["setup-screen", "category-screen", "ready-screen", "play-screen
 let deck = [];
 let selectedCards = [];
 let remaining = [];
+let turnSeconds = 0;
+let deadline = null;
+let interval;
+
+function updateTimer() {
+  if (deadline === null) return true;
+  const seconds = Math.max(0, Math.ceil((deadline - performance.now()) / 1000));
+  $("timer").textContent = String(seconds);
+  $("timer").classList.toggle("urgent", seconds <= 10);
+  if (seconds > 0) return true;
+  showReady("Time's up! Pass the phone.");
+  return false;
+}
+
+function startTimer() {
+  $("round-clock").hidden = turnSeconds === 0;
+  if (!turnSeconds) return;
+  deadline = performance.now() + turnSeconds * 1000;
+  interval = window.setInterval(updateTimer, 100);
+  updateTimer();
+}
 
 function showScreen(id, focusId) {
   for (const screen of screens) $(screen).hidden = screen !== id;
@@ -48,6 +69,9 @@ function shuffle(items) {
 }
 
 function showReady(message = "") {
+  window.clearInterval(interval);
+  deadline = null;
+  $("round-clock").hidden = true;
   $("current-card").textContent = "";
   $("deck-status").textContent = message;
   $("start-round").textContent = remaining.length ? "Show card" : "Reshuffle and show card";
@@ -55,6 +79,7 @@ function showReady(message = "") {
 }
 
 function drawNext() {
+  if (!updateTimer()) return;
   const card = remaining.pop();
   if (!card) {
     showReady("You reached the end of the deck.");
@@ -70,6 +95,10 @@ async function loadDeck(event) {
   setError("");
   $("start-game").disabled = true;
   try {
+    const duration = $("use-timer").checked ? Number($("turn-duration").value) : 0;
+    if ($("use-timer").checked && (!Number.isInteger(duration) || duration < 5 || duration > 600)) {
+      throw new Error("Choose a timer duration from 5 to 600 seconds.");
+    }
     let data;
     if (document.querySelector('input[name="deck"]:checked').value === "custom") {
       try { data = JSON.parse($("custom-json").value); }
@@ -82,6 +111,7 @@ async function loadDeck(event) {
       data = await response.json();
     }
     deck = validateDeck(data);
+    turnSeconds = duration;
     const categories = [...new Set(deck.map((card) => card.category))].sort();
     $("category").replaceChildren(new Option("All categories", ""),
       ...categories.map((category) => new Option(category, category)));
@@ -94,6 +124,13 @@ async function loadDeck(event) {
 }
 
 $("setup-form").addEventListener("submit", loadDeck);
+function syncTimerSetting() {
+  const enabled = $("use-timer").checked;
+  $("duration-wrap").hidden = !enabled;
+  $("turn-duration").disabled = !enabled;
+}
+$("use-timer").addEventListener("change", syncTimerSetting);
+syncTimerSetting();
 for (const input of document.querySelectorAll('input[name="deck"]')) {
   input.addEventListener("change", () => {
     $("custom-wrap").hidden = input.value !== "custom";
@@ -111,6 +148,7 @@ $("change-category").addEventListener("click", () => showScreen("category-screen
 $("start-round").addEventListener("click", () => {
   if (!remaining.length) remaining = shuffle([...selectedCards]);
   showScreen("play-screen", "pass-card");
+  startTimer();
   drawNext();
 });
 $("pass-card").addEventListener("click", drawNext);
