@@ -1,0 +1,17 @@
+header h1 { font-size: clamp(1.85rem, 7vw, 3rem); }
+header a { flex-shrink: 0; }
+.fields { display: grid; gap: .75rem; margin-top: .5rem; }
+.fields label { display: grid; gap: .35rem; }
+.fields input {
+  width: 100%; padding: .7rem; color: inherit; background: #211f32;
+  border: 1px solid #ffffff45; border-radius: .5rem; font: inherit;
+}
+.round-content { display: grid; gap: .8rem; }
+.round-content button { min-height: 3rem; }
+.clock { text-align: center; font-size: clamp(3rem, 18vw, 7rem); font-weight: 800; font-variant-numeric: tabular-nums; }
+.round-content .panel { display: grid; gap: .65rem; }
+.choices { display: grid; gap: .5rem; border: 0; padding: 0; margin: 0; }
+.choices legend { margin-bottom: .55rem; }
+.choices label { display: flex; gap: .7rem; align-items: center; min-height: 2.7rem; padding: .45rem .65rem; border-radius: .5rem; background: #ffffff12; }
+.locations { max-height: 45svh; overflow-y: auto; overscroll-behavior: contain; }
+details p { margin-top: .6rem; }

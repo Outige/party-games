@@ -9,30 +9,49 @@ let nextTick;
 let fuseRange = [30, 90];
 let startedAt;
 
-function enableAudio() {
+function syncSoundButton() {
+  $("resume-sound").hidden = deadline === null || audio?.state === "running";
+}
+
+function enableAudio(preview = false) {
   try {
     const AudioContext = window.AudioContext || window.webkitAudioContext;
-    if (AudioContext) {
-      audio ||= new AudioContext();
-      audio.resume().catch(() => {});
+    if (!AudioContext) return;
+    // Where supported, route game audio through the device's media playback session.
+    try {
+      if (navigator.audioSession) navigator.audioSession.type = "playback";
+    } catch { /* Keep the browser's default audio routing. */ }
+    if (!audio || audio.state === "closed") {
+      audio = new AudioContext();
+      audio.addEventListener("statechange", syncSoundButton);
     }
+    if (audio.state === "running") {
+      if (preview) tick(0.65);
+      syncSoundButton();
+      return;
+    }
+    // Schedule an audible buffer inside the tap handler as well as requesting resume.
+    const resumed = audio.resume();
+    if (preview) tick(0.65);
+    resumed.then(syncSoundButton, syncSoundButton);
   } catch {
-    // The visual round ending still works.
+    syncSoundButton();
   }
 }
 
 function tick(pressure) {
-  if (audio?.state !== "running") return;
+  if (!audio || audio.state === "closed") return;
   const now = audio.currentTime;
   const oscillator = audio.createOscillator();
   const gain = audio.createGain();
   oscillator.frequency.setValueAtTime(980 + pressure * 300, now);
   oscillator.frequency.exponentialRampToValueAtTime(420, now + 0.035);
-  gain.gain.setValueAtTime(0.04 + pressure * 0.038, now);
-  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
-  oscillator.connect(gain).connect(audio.destination);
+  gain.gain.setValueAtTime(0.10 + pressure * 0.055, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+  oscillator.connect(gain);
+  gain.connect(audio.destination);
   oscillator.start(now);
-  oscillator.stop(now + 0.04);
+  oscillator.stop(now + 0.075);
 }
 
 function boom() {
@@ -50,7 +69,9 @@ function boom() {
   const gain = audio.createGain();
   gain.gain.setValueAtTime(0.4, now);
   gain.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
-  noise.connect(filter).connect(gain).connect(audio.destination);
+  noise.connect(filter);
+  filter.connect(gain);
+  gain.connect(audio.destination);
   noise.start(now);
 
   const rumble = audio.createOscillator();
@@ -59,13 +80,15 @@ function boom() {
   rumble.frequency.exponentialRampToValueAtTime(34, now + 0.7);
   bass.gain.setValueAtTime(0.27, now);
   bass.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
-  rumble.connect(bass).connect(audio.destination);
+  rumble.connect(bass);
+  bass.connect(audio.destination);
   rumble.start(now);
   rumble.stop(now + 0.8);
 }
 
 function endRound() {
   deadline = null;
+  syncSoundButton();
   window.clearInterval(timer);
   $("phrase").textContent = "Boom!";
   $("fuse-indicator").hidden = true;
@@ -87,18 +110,19 @@ function updateRound() {
   if (now >= nextTick) {
     // Ramp up from elapsed time relative to the public range, independently of the hidden deadline.
     const pressure = Math.min(1, (now - startedAt) / (fuseRange[1] * 1000));
-    tick(pressure);
+    if (audio?.state === "running") tick(pressure);
     $("fuse-indicator").style.setProperty("--pulse", (0.85 - 0.47 * pressure) + "s");
     nextTick = now + 790 - 470 * pressure + Math.random() * 85;
   }
 }
 
 function startRound() {
-  enableAudio();
   window.clearInterval(timer);
   const [earliest, latest] = fuseRange;
   startedAt = performance.now();
   deadline = startedAt + (earliest + Math.random() * (latest - earliest)) * 1000;
+  enableAudio(audio?.state !== "running");
+  syncSoundButton();
   nextTick = startedAt + Math.min(500, earliest * 500);
   $("fuse-indicator").style.setProperty("--pulse", "0.85s");
   $("fuse-indicator").hidden = false;
@@ -131,8 +155,16 @@ $("deck-form").addEventListener("submit", event => {
   }
 });
 $("next-phrase").addEventListener("click", () => {
+  if (deadline !== null && audio?.state !== "running") enableAudio(true);
   updateRound();
   if (deadline !== null) $("phrase").textContent = draw.next();
+});
+$("resume-sound").addEventListener("click", () => enableAudio(true));
+$("test-sound").addEventListener("click", () => {
+  enableAudio(true);
+  const status = $("sound-status");
+  status.textContent = "If you didn't hear a tick, turn up your media volume.";
+  status.hidden = false;
 });
 $("new-round").addEventListener("click", startRound);
 $("change-deck").addEventListener("click", () => {
@@ -141,5 +173,9 @@ $("change-deck").addEventListener("click", () => {
   $("deck-form").querySelector('button[type="submit"]').focus();
 });
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) updateRound();
+  if (!document.hidden) {
+    if (deadline !== null && audio?.state === "suspended") enableAudio();
+    syncSoundButton();
+    updateRound();
+  }
 });

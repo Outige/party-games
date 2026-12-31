@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Password · Party Starter</title>
+  <link rel="stylesheet" href="../phrase-games.css">
+  <script src="words.js" defer></script>
+  <script src="../phrase-deck.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><a href="../index.html">← All games</a><h1>Password</h1></header>
+    <section aria-label="Play Password">
+      <div class="play-card"><h2 class="phrase" id="word" aria-live="polite"></h2></div>
+      <button id="next-phrase" type="button">Next word →</button>
+      <p id="deck-status" role="status" hidden>You've reached the last word in this session.</p>
+    </section>
+  </main>
+</body>
+</html>

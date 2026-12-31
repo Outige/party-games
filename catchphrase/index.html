@@ -40,12 +40,15 @@
         </details>
         <p id="setup-error" class="error" role="alert" hidden></p>
         <button type="submit">Start round</button>
+        <button type="button" class="secondary" id="test-sound">Test sound</button>
+        <p id="sound-status" role="status" hidden></p>
       </form>
     </section>
     <section id="play" aria-label="Play Catchphrase" hidden>
       <p id="fuse-indicator" class="fuse-indicator" aria-hidden="true"><i></i> Fuse lit</p>
       <div id="card" class="play-card"><h2 id="phrase" class="phrase" aria-live="polite"></h2></div>
       <button id="next-phrase" type="button">Next phrase →</button>
+      <button id="resume-sound" type="button" class="secondary" hidden>Enable sound</button>
       <div id="round-end" hidden>
         <p>The bomb went off. If you’re holding the phone, you lost this round.</p>
         <div class="actions">

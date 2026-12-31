@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Undercover Location · Party Starter</title>
+  <link rel="stylesheet" href="../phrase-games.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="../phrase-deck.js" defer></script>
+  <script src="locations.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><a href="../index.html">← All games</a><h1>Undercover Location</h1></header>
+    <section id="setup" aria-label="Set up a round">
+      <form id="settings">
+        <div class="panel fields">
+          <label>Players <input id="player-count" type="number" min="3" max="10" step="1" value="6" required></label>
+          <label>Round length in minutes <input id="duration" type="number" min="1" step="1" value="8" required></label>
+        </div>
+        <details class="panel">
+          <summary>Player names (optional)</summary>
+          <div class="fields" id="names"></div>
+        </details>
+        <button type="submit">Start round</button>
+      </form>
+      <details class="panel">
+        <summary>Rules</summary>
+        <p>Everyone gets a role at the same location, except one undercover player who has to work out where they are.</p>
+        <p>Ask another player a question about the location. Whoever answers asks next and must choose someone other than the person who just asked them.</p>
+        <p>Each player can call one accusation during the timer. A suspect is accused only if everyone else agrees. The undercover player can risk a location guess before time runs out.</p>
+        <p>When time runs out, agree on a final suspect or the undercover player wins.</p>
+      </details>
+    </section>
+
+    <section id="round" aria-label="Undercover Location round" hidden>
+      <h2 id="round-title" tabindex="-1"></h2>
+      <div id="round-content" class="round-content"></div>
+    </section>
+  </main>
+</body>
+</html>
